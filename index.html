@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="AI Interview Academy — one interactive preparation platform for banking specialist, AI/ML, GenAI and full-stack interviews.">
+<title>AI Interview Academy</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#"><span class="brand-mark">AI</span><span>AI Interview <b>Academy</b></span></a>
+  <nav><a href="#dashboard">Dashboard</a><a href="#exams">Exams</a><a href="#practice">Practice</a><a href="#mock">Mock Interview</a><a href="#profile">My Introduction</a></nav>
+  <button class="btn btn-small" id="resetProgress">Reset progress</button>
+</header>
+<main>
+<section class="hero">
+ <div><div class="eyebrow">ONE PLATFORM · FIVE EXAM TRACKS</div><h1>Prepare with a plan.<br><span>Perform with confidence.</span></h1>
+ <p>Banking specialist exams, AI/ML, GenAI and full-stack interviews — organised in one place, with bilingual learning and practical interview practice.</p>
+ <div class="hero-actions"><a class="btn" href="#exams">Choose your exam</a><a class="btn btn-ghost" href="#mock">Start mock interview ↗</a></div>
+ <div class="hero-note">Hindi explanations · English answer practice · Track your progress on this device</div></div>
+ <div class="hero-card"><div class="hero-card-top"><span>YOUR PREPARATION HUB</span><span class="live-dot">● LOCAL</span></div><div class="hero-stat"><strong id="completedCount">0</strong><span>topics completed</span></div><div class="progress-track"><i id="overallProgress"></i></div><div class="hero-mini"><div><b>5</b><small>exam tracks</small></div><div><b>4</b><small>practice modes</small></div><div><b>2</b><small>languages</small></div></div></div>
+</section>
+<section class="section" id="dashboard">
+ <div class="section-head"><div><div class="eyebrow">YOUR OVERVIEW</div><h2>Today’s study dashboard</h2></div><span class="pill">Suggested: 60 min / day</span></div>
+ <div class="dashboard-grid">
+  <article class="panel daily"><h3>60-minute daily routine</h3><div class="routine"><span class="time">10 min</span><div><b>English warm-up</b><small>Speak your introduction and 3 daily sentences</small></div></div><div class="routine"><span class="time">20 min</span><div><b>Core concepts</b><small>Study one topic in Hindi, then explain it in English</small></div></div><div class="routine"><span class="time">20 min</span><div><b>Questions / coding</b><small>Attempt MCQs or one practical problem</small></div></div><div class="routine"><span class="time">10 min</span><div><b>Revision</b><small>Recall without looking at the notes</small></div></div></article>
+  <article class="panel focus"><div class="eyebrow">TODAY’S FOCUS</div><h3 id="focusTitle">RAG fundamentals</h3><p id="focusDescription">Understand retrieval-augmented generation and explain its pipeline.</p><button class="btn" id="focusPractice">Practice this topic</button><small>Change your exam below to get a relevant focus area.</small></article>
+ </div>
+</section>
+<section class="section" id="exams">
+ <div class="section-head"><div><div class="eyebrow">LEARNING PATHS</div><h2>Choose your preparation track</h2></div><span class="muted">Select a track to load its topics</span></div>
+ <div class="exam-grid" id="examGrid">
+  <button class="exam-card selected" data-exam="sbi"><span class="exam-icon">🏦</span><b>SBI Specialist Officer</b><small>AI / Data Science · Banking · Aptitude</small><span class="card-arrow">Explore →</span></button>
+  <button class="exam-card" data-exam="uco"><span class="exam-icon">🏛️</span><b>UCO Bank Manager AI/ML</b><small>Machine Learning · Python · SQL · Banking</small><span class="card-arrow">Explore →</span></button>
+  <button class="exam-card" data-exam="negd-full"><span class="exam-icon">💻</span><b>NeGD Full Stack Developer</b><small>Node.js · React · APIs · System Design</small><span class="card-arrow">Explore →</span></button>
+  <button class="exam-card" data-exam="negd-ai"><span class="exam-icon">🧠</span><b>NeGD AI/ML Engineer</b><small>LLMs · RAG · Agents · Voice AI</small><span class="card-arrow">Explore →</span></button>
+  <button class="exam-card" data-exam="psb"><span class="exam-icon">📊</span><b>Punjab & Sind Bank SO</b><small>AI / IT · Technical · Banking awareness</small><span class="card-arrow">Explore →</span></button>
+ </div>
+ <div class="panel topic-panel"><div class="topic-head"><div><div class="eyebrow">SELECTED LEARNING PATH</div><h3 id="selectedExamTitle">SBI Specialist Officer</h3></div><span id="topicCount" class="pill">0 topics</span></div><div class="filters"><input id="topicSearch" type="search" placeholder="Search topics (e.g. embeddings, SQL, banking)"><select id="levelFilter"><option value="all">All levels</option><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></div><div id="topicList" class="topic-list"></div></div>
+</section>
+<section class="section" id="practice">
+ <div class="section-head"><div><div class="eyebrow">ACTIVE RECALL</div><h2>Practice zone</h2></div><span class="muted">Try before revealing the answer</span></div>
+ <div class="practice-grid">
+  <article class="panel quiz-panel"><div class="panel-label">QUICK MCQ · <span id="quizCategory">AI / ML</span></div><h3 id="quizQuestion">Which statement best describes RAG?</h3><div id="quizOptions" class="options"></div><div id="quizFeedback" class="feedback" aria-live="polite"></div><button class="btn btn-ghost" id="nextQuestion">Next question →</button></article>
+  <article class="panel flash-panel"><div class="panel-label">INTERVIEW FLASHCARD</div><div class="flash-tag">EXPLAIN IN 60 SECONDS</div><h3 id="flashQuestion">What is the difference between an AI model and an AI agent?</h3><p id="flashHint">Try to answer in 3–4 sentences before revealing the key points.</p><button class="btn" id="revealFlash">Reveal key points</button><div id="flashAnswer" class="flash-answer hidden"></div><button class="text-btn" id="nextFlash">Another flashcard ↗</button></article>
+ </div>
+</section>
+<section class="section" id="mock">
+ <div class="section-head"><div><div class="eyebrow">SPEAK WITH CONFIDENCE</div><h2>Mock interview simulator</h2></div><span class="pill">Self-practice mode</span></div>
+ <div class="panel mock-panel"><div class="mock-sidebar"><b>Interview setup</b><label>Choose interview type<select id="mockType"><option value="ai">AI / GenAI Engineer</option><option value="backend">Senior Backend Developer</option><option value="bank">Bank Specialist Officer</option><option value="fullstack">Full Stack Developer</option><option value="hr">HR / Behavioural</option></select></label><label>Answer language<select id="answerLanguage"><option>English</option><option>Hindi</option><option>Hindi + English</option></select></label><div class="tip"><b>Answer framework</b><p>Situation → Task → Action → Result (STAR) for experience questions. For technical questions: Definition → Working → Example → Trade-off.</p></div><button class="btn btn-ghost" id="newMock">New question</button></div><div class="mock-main"><div class="interviewer"><span class="avatar">AI</span><div><b>Interviewer</b><small>Question <span id="mockNumber">1</span> · Take 1–2 minutes</small></div></div><h3 id="mockQuestion">Please introduce yourself and explain how your backend experience connects with AI engineering.</h3><textarea id="mockAnswer" rows="6" placeholder="Type your answer here. Speak it aloud first, then write the key points..."></textarea><div class="mock-actions"><button class="btn" id="reviewAnswer">Review my answer</button><button class="btn btn-ghost" id="showSample">Show sample answer</button></div><div id="reviewBox" class="review-box hidden"></div><div id="sampleBox" class="sample-box hidden"></div><small class="muted">This is an offline practice simulator. It does not send your answer to an AI model or automatically score speech.</small></div></div>
+</section>
+<section class="section" id="profile">
+ <div class="section-head"><div><div class="eyebrow">YOUR STORY</div><h2>My interview introduction</h2></div><span class="pill">Editable draft</span></div>
+ <div class="profile-grid"><article class="panel intro-panel"><div class="panel-label">SAMPLE INTRODUCTION · ENGLISH</div><div id="introText" class="intro-text">Good morning. Thank you for giving me this opportunity. I am a backend engineer with over nine years of experience, primarily working with Node.js, JavaScript, APIs, databases, microservices and cloud-based systems. Over time, I have expanded my work into Python and Generative AI, including LLM applications, Retrieval-Augmented Generation, agentic workflows and voice AI. My strength is combining solid software engineering practices with practical AI capabilities to build reliable, scalable applications. I am now looking for an opportunity where I can contribute my backend experience while growing further in AI and intelligent systems.</div><button class="btn btn-ghost" id="copyIntro">Copy introduction</button></article><article class="panel intro-hindi"><div class="panel-label">HINDI MEANING</div><p>नमस्कार। मुझे यह अवसर देने के लिए धन्यवाद। मुझे backend development में 9 साल से अधिक का अनुभव है। मैंने मुख्य रूप से Node.js, JavaScript, APIs, databases, microservices और cloud systems पर काम किया है। इसके साथ मैंने Python और Generative AI में भी practical काम किया है, जैसे LLM applications, RAG, AI agents और Voice AI। मेरी खासियत मजबूत software engineering को practical AI solutions के साथ जोड़ना है।</p><div class="eyebrow">PRACTICE TIP</div><p>पहले धीरे-धीरे बोलें। हर वाक्य के बाद छोटा pause लें। इसे रटें नहीं—अपने वास्तविक projects के उदाहरण जोड़ें।</p></article></div>
+</section>
+<section class="section final-note"><h2>One academy. A clear daily routine.</h2><p>Use the exam tracks for structured study, the practice zone for recall, and the mock interview section to build confidence. Verify each recruitment’s official notification for its exact syllabus, eligibility and exam pattern.</p></section>
+</main>
+<footer><span>© 2026 AI Interview Academy</span><span>Static website · Progress saved locally in this browser</span></footer>
+<script src="app.js"></script>
+</body></html>
