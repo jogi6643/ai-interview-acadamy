@@ -275,7 +275,11 @@ const tracks = {
         answer: "RAG searches your own documents first and gives the matching parts to the LLM so it answers using real facts. Hybrid retrieval mixes meaning search with exact keyword search.",
         what: "Two steps: save documents into search index -> at question time, fetch top matches and pass them to the LLM.",
         why: "Meaning search alone can miss exact IDs or form numbers (like 'Form 16'), which keyword search (BM25) catches easily.",
-        how: "Explain combining vector search + BM25 keyword search together so you get both meaning and exact word matches."
+        how: "Explain combining vector search + BM25 keyword search together so you get both meaning and exact word matches.",
+        terms: [
+          { term: "Hybrid Retrieval", def: "Using both meaning search (vectors) and exact word search (BM25) together.", example: "If a user asks 'Form 16 rules', keyword search catches 'Form 16' while vector search understands 'tax certificate rules'." },
+          { term: "BM25", def: "A fast, classic keyword search method that scores documents by exact word matches.", example: "Great for finding exact error codes, IDs, or section numbers like 'Section 80C'." }
+        ]
       }],
       ["Reranking, Grounding and RAG Evaluation", "Advanced", {
         answer: "Reranking double-checks the top search results to put the best ones first. Grounding forces the AI to stick only to those facts, and evaluation measures if search and answers are accurate.",
@@ -293,7 +297,11 @@ const tracks = {
         answer: "An AI agent uses an LLM to plan steps, call external tools or APIs, read the results, and decide what to do next. MCP is a standard way to connect AI models to those tools and data.",
         what: "Function/tool calling, plan-act-observe loops, Model Context Protocol (MCP), and step limits.",
         why: "Lets AI talk to live databases, ticket systems, and APIs instead of only answering from static text.",
-        how: "Mention validating tool inputs, setting a max step limit so agents don't loop forever, and logging every tool call."
+        how: "Mention validating tool inputs, setting a max step limit so agents don't loop forever, and logging every tool call.",
+        terms: [
+          { term: "Tool Calling", def: "When an AI model asks your code to run a real function (like checking a database or calling an API) instead of guessing.", example: "User asks 'Where is my order?' -> AI calls getOrderStatus(123) -> reads the result and replies." },
+          { term: "MCP (Model Context Protocol)", def: "A universal plug/standard (like USB-C for AI) that lets AI models connect to different tools and data sources cleanly.", example: "Instead of writing custom glue code for Slack, GitHub, and Postgres separately, each exposes an MCP server." }
+        ]
       }],
       ["Memory, State and Human-in-the-loop", "Advanced", {
         answer: "Memory lets an AI agent remember the current chat and past user preferences, while human-in-the-loop pauses the agent to ask a person before doing anything risky.",
@@ -305,7 +313,14 @@ const tracks = {
         answer: "A voice AI bot listens using Speech-to-Text (STT), thinks with an LLM agent, and replies immediately using streaming Text-to-Speech (TTS) over a fast audio connection.",
         what: "WebRTC/WebSockets, Voice Activity Detection (VAD), streaming STT, sentence-by-sentence LLM streaming, and barge-in.",
         why: "Voice bots feel unnatural if there is a 2–3 second silence or if the bot keeps talking when the user interrupts.",
-        how: "Highlight 3 tricks: stream LLM words sentence-by-sentence into TTS, and stop TTS audio instantly if the user starts speaking."
+        how: "Highlight 3 tricks: stream LLM words sentence-by-sentence into TTS, and stop TTS audio instantly if the user starts speaking.",
+        terms: [
+          { term: "WebRTC / WebSockets", def: "Fast two-way internet connections that send live audio back and forth without waiting for full files to upload.", example: "Just like a WhatsApp or Zoom voice call—audio travels live in tiny packets instead of sending recorded voice notes." },
+          { term: "Voice Activity Detection (VAD)", def: "A smart listener that detects the exact moment a person starts speaking and stops speaking (ignoring background noise).", example: "When you say 'Check my balance' and pause for half a second, VAD tells the bot: 'User finished speaking, reply now!'" },
+          { term: "Streaming STT (Speech-to-Text)", def: "Converting spoken audio into text live word-by-word while the user is still speaking, instead of waiting for them to finish.", example: "Just like live captions on YouTube/Zoom—words appear on screen as you speak, saving 1–2 seconds of wait time." },
+          { term: "Sentence-by-sentence LLM streaming", def: "Sending each finished sentence from the AI directly to Text-to-Speech (TTS) without waiting for the whole paragraph.", example: "If the AI's reply has 3 sentences, the user hears Sentence 1 spoken aloud while the AI is still writing Sentence 2." },
+          { term: "Barge-in (Interruption handling)", def: "Letting the user interrupt the bot mid-sentence—the bot immediately stops talking and listens to the user.", example: "Bot says 'Your options are 1. Loan, 2. Card...' and you say 'Wait, tell me about Card' -> bot stops right away and answers about Card." }
+        ]
       }],
       ["FastAPI and Async APIs", "Beginner", {
         answer: "FastAPI is a fast, modern Python web framework that checks input data automatically and handles many AI requests at once using async/await.",
@@ -323,7 +338,11 @@ const tracks = {
         answer: "To keep AI fast, cheap, and safe, we cache common answers, use smaller models for simple tasks, log every token/cost, and block sensitive data or prompt attacks with guardrails.",
         what: "Caching, model routing, tracing tools (Langfuse/OpenTelemetry), PII masking, and safety filters.",
         why: "Without limits and monitoring, LLM apps can get slow, rack up huge bills, or leak private info.",
-        how: "Give a clear 4-point plan: cache repeats -> route simple queries to cheaper models -> mask PII -> log latency and cost."
+        how: "Give a clear 4-point plan: cache repeats -> route simple queries to cheaper models -> mask PII -> log latency and cost.",
+        terms: [
+          { term: "Observability / Tracing", def: "Recording every step of an AI request (search time, LLM time, tokens used, errors) so you can see what went wrong.", example: "Like flight tracking—you can see 'Search took 0.2s, LLM took 2.5s, cost $0.003'." },
+          { term: "Guardrails & PII Masking", def: "Safety checks that hide personal data (like Aadhaar/PAN) before sending to an AI and block unsafe replies.", example: "Replacing 'PAN: ABCDE1234F' with '[PAN_HIDDEN]' before the text goes to an external LLM." }
+        ]
       }],
       ["AI System Design and Project Walkthrough", "Advanced", {
         answer: "Walk through your AI project clearly: the problem, how data flows from user to RAG/agent and back, how you tested accuracy, and how you improved speed or cost.",
@@ -505,7 +524,14 @@ const mockQuestions = {
       answerHi: "Fast audio ke liye WebRTC ya WebSocket use karenge. VAD user ke bolne ka start/end detect karke streaming STT ko audio bhejta hai. Text milte hi LLM apna jawab sentence-by-sentence streaming TTS ko bhejta hai taaki turant awaaz aaye. Saath hi barge-in lagate hain taaki user beech mein bole toh purana audio turant ruk jaaye.",
       what: "Real-time voice loop: Mic -> VAD -> Streaming STT -> LLM -> Streaming TTS.",
       why: "Voice bots feel broken if there is a long pause or if they don't stop when interrupted.",
-      how: "Highlight 3 easy points: stream at every step, send whole sentences to TTS fast, and stop audio immediately on user interruption."
+      how: "Highlight 3 easy points: stream at every step, send whole sentences to TTS fast, and stop audio immediately on user interruption.",
+      terms: [
+        { term: "WebRTC / WebSockets", def: "Fast two-way audio connections so voice travels live without waiting for full recordings.", example: "Like a live WhatsApp call instead of sending voice notes." },
+        { term: "VAD (Voice Activity Detection)", def: "Detects when the user starts and stops speaking while ignoring background noise.", example: "Knows you finished asking your question after a brief pause." },
+        { term: "Streaming STT", def: "Turns speech into text live while you are still talking.", example: "Like live captions on Zoom or YouTube." },
+        { term: "Sentence-by-sentence LLM streaming", def: "Sends each completed sentence to TTS immediately instead of waiting for the full answer.", example: "User hears Sentence 1 while the AI is still writing Sentence 2." },
+        { term: "Barge-in", def: "Stops the bot's audio immediately if the user interrupts mid-sentence.", example: "Like a real human who stops talking when you say 'Hold on'." }
+      ]
     },
     {
       q: "How do you control latency and cost in an LLM application?",
@@ -663,6 +689,18 @@ function esc(str) {
 }
 
 function renderWWH(item, answerText, answerLabel = "Interview Answer") {
+  const termsHtml = item.terms && item.terms.length
+    ? `<div class="terms-box">
+        <div class="terms-title">Easy Terms + Examples</div>
+        ${item.terms.map(t => `
+          <div class="term-item">
+            <b>${esc(t.term)}:</b> ${esc(t.def)}
+            <span class="term-ex"><i>Example:</i> ${esc(t.example)}</span>
+          </div>
+        `).join("")}
+      </div>`
+    : "";
+
   return `
     ${answerText ? `<div class="answer-summary"><b>${esc(answerLabel)}:</b> ${esc(answerText)}</div>` : ""}
     <div class="wwh-grid">
@@ -670,6 +708,7 @@ function renderWWH(item, answerText, answerLabel = "Interview Answer") {
       <div class="wwh-box"><b>Why</b>${esc(item.why)}</div>
       <div class="wwh-box"><b>How</b>${esc(item.how)}</div>
     </div>
+    ${termsHtml}
   `;
 }
 
