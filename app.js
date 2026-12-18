@@ -8,73 +8,120 @@ const tracks = {
         answer: "Python is the most popular language for data and AI because it is easy to read and has ready-made tools like NumPy and Pandas for working with data.",
         what: "Using Python lists, dictionaries, and libraries like NumPy and Pandas to load, clean, and study data.",
         why: "Banks use Python to build loan-risk models, detect fraud, and automate daily data work quickly.",
-        how: "Practice reading CSV or SQL data in Pandas, filtering rows, grouping values, and writing clean functions."
+        how: "Practice reading CSV or SQL data in Pandas, filtering rows, grouping values, and writing clean functions.",
+        terms: [
+          { term: "Pandas DataFrame", def: "A Python table (like an Excel sheet in code) for filtering, grouping, and cleaning rows.", example: "df[df['amount'] > 50000] finds all transactions above ₹50,000 in one line." },
+          { term: "NumPy Array", def: "A fast list of numbers that does maths on all items at once without slow loops.", example: "Calculating EMI or interest for 10 lakh accounts in milliseconds." }
+        ]
       }],
       ["Statistics & Probability", "Intermediate", {
         answer: "Statistics helps us understand past data using averages and spread, while probability helps us guess how likely a future event is.",
         what: "Simple ideas like mean, median, variance, normal curve, Bayes' theorem, and p-value.",
         why: "Every machine learning and banking risk model uses statistics to measure risk and make safe decisions.",
-        how: "Be ready to explain mean vs median on salary data, and how probability helps judge fraud alerts."
+        how: "Be ready to explain mean vs median on salary data, and how probability helps judge fraud alerts.",
+        terms: [
+          { term: "Mean vs Median", def: "Mean is the normal average; Median is the exact middle value when sorted.", example: "If 4 people earn ₹30k and 1 earns ₹50 lakh, Mean looks huge (~₹10L) while Median stays ₹30k." },
+          { term: "Bayes' Theorem", def: "Updating the chance of an event when you get new evidence.", example: "A ₹75,000 card swipe is normal, but if it happens at 3 AM from a new country, fraud chance jumps." }
+        ]
       }],
       ["Supervised and Unsupervised Learning", "Beginner", {
         answer: "Supervised learning learns from examples that already have answers, while unsupervised learning finds hidden groups in data that has no labels.",
         what: "Supervised = predicting known labels (like fraud or not). Unsupervised = grouping similar items without labels.",
         why: "Interviewers check if you know which method fits which banking problem.",
-        how: "Give one easy example for each: predicting loan default is supervised; grouping customers by spending style is unsupervised."
+        how: "Give one easy example for each: predicting loan default is supervised; grouping customers by spending style is unsupervised.",
+        terms: [
+          { term: "Supervised Learning (With Teacher)", def: "Model gets past data + correct answer (Label) and predicts labels for new data.", example: "Past data: ₹50,000 + Unknown location = Fraud. New ₹75,000 + Unknown -> predicts Fraud." },
+          { term: "Unsupervised Learning (No Labels)", def: "Model gets raw data with no answers and groups similar customers on its own.", example: "Grouping High Spenders for Premium Credit Cards and High Savers for FD offers." }
+        ]
       }],
       ["Regression and Classification", "Intermediate", {
         answer: "Regression predicts a number (like loan amount or house price), while classification predicts a category (like Yes/No or Fraud/Safe).",
         what: "Linear Regression for numbers; Logistic Regression and Decision Trees for categories.",
         why: "These are the most common models asked in almost every SBI SO Data Science interview.",
-        how: "Explain simply: linear regression draws a best-fit line for numbers; logistic regression gives a 0 to 1 probability for Yes/No."
+        how: "Explain simply: linear regression draws a best-fit line for numbers; logistic regression gives a 0 to 1 probability for Yes/No.",
+        terms: [
+          { term: "Regression (Predicts a Number)", def: "Outputs a continuous number based on input features.", example: "Predicting a house price (₹65 lakh) or maximum safe loan amount (₹8.5 lakh)." },
+          { term: "Classification (Predicts a Category)", def: "Outputs a class label or Yes/No probability.", example: "Predicting Email = Spam/Not Spam or Loan = Approve/Reject." }
+        ]
       }],
       ["Model Evaluation: Precision, Recall, F1", "Intermediate", {
         answer: "Precision checks how many of our positive alerts were actually right. Recall checks how many real positives we caught. F1 combines both into one score.",
         what: "Measures from a confusion matrix: Precision = right alerts out of total alerts; Recall = caught cases out of total real cases.",
         why: "Normal accuracy is misleading in banking because fraud is rare (maybe 1% of all transactions).",
-        how: "Say: for fraud, we care more about Recall so we don't miss real fraud, while keeping Precision high enough so genuine users aren't blocked."
+        how: "Say: for fraud, we care more about Recall so we don't miss real fraud, while keeping Precision high enough so genuine users aren't blocked.",
+        terms: [
+          { term: "Precision", def: "Out of all alerts the model raised, how many were truly fraud?", example: "If model flags 10 transactions and 8 are real fraud, Precision = 80%." },
+          { term: "Recall", def: "Out of all real frauds that happened, how many did the model catch?", example: "If 10 real frauds happened and model caught 9, Recall = 90%." }
+        ]
       }],
       ["Feature Engineering", "Advanced", {
         answer: "Feature engineering means turning raw data into smarter columns so the machine learning model can learn patterns much better.",
         what: "Filling missing values, turning text categories into numbers, scaling values, and creating useful new columns like EMI-to-income ratio.",
         why: "In banking tables, creating the right features often improves results more than changing the model.",
-        how: "Share one real example: creating a 'number of transactions in last 1 hour' feature to catch sudden card fraud."
+        how: "Share one real example: creating a 'number of transactions in last 1 hour' feature to catch sudden card fraud.",
+        terms: [
+          { term: "Derived Feature", def: "Creating a new meaningful column from existing columns.", example: "Instead of just Salary and EMI separately, creating EMI_to_Income = EMI / Salary." },
+          { term: "One-Hot Encoding", def: "Turning text categories into 0/1 columns so ML models can read them.", example: "City = Delhi/Mumbai becomes is_Delhi (1/0) and is_Mumbai (1/0)." }
+        ]
       }],
       ["SQL Joins, Aggregation and Window Functions", "Intermediate", {
         answer: "SQL joins combine data from multiple tables, GROUP BY summarises rows into totals or counts, and window functions calculate rankings or running totals without collapsing rows.",
         what: "INNER/LEFT JOIN, GROUP BY + HAVING, and OVER(PARTITION BY ...) functions like ROW_NUMBER and RANK.",
         why: "Banking data sits in relational databases, so SQL questions are almost guaranteed in interviews.",
-        how: "Practice finding the 2nd highest transaction per customer using DENSE_RANK() and filtering totals using HAVING."
+        how: "Practice finding the 2nd highest transaction per customer using DENSE_RANK() and filtering totals using HAVING.",
+        terms: [
+          { term: "INNER vs LEFT JOIN", def: "INNER returns only matching rows in both tables; LEFT keeps all rows from the left table even if no match.", example: "LEFT JOIN Customers with Loans shows all customers, including those with zero loans." },
+          { term: "Window Function (DENSE_RANK)", def: "Ranks rows inside each group without merging rows into one.", example: "Finding each customer's top 2 highest UPI payments without losing transaction rows." }
+        ]
       }],
       ["Data Cleaning and EDA", "Intermediate", {
         answer: "Data cleaning and EDA mean checking the data first to fix missing values, duplicates, and weird numbers before training any model.",
         what: "Checking column types, empty cells, duplicate rows, outliers, and how balanced the target column is.",
         why: "If the input data is messy or wrong, the model's predictions will also be wrong.",
-        how: "Explain your simple checklist: check missing values, remove duplicates, look for extreme outliers, and check class balance."
+        how: "Explain your simple checklist: check missing values, remove duplicates, look for extreme outliers, and check class balance.",
+        terms: [
+          { term: "Outlier", def: "An extreme value very far from normal data (could be an error or real fraud).", example: "Customer age = 250 years (data error) vs ₹10 lakh swipe at 2 AM (real anomaly)." },
+          { term: "Class Imbalance", def: "When one outcome is huge (99% Safe) and the other is tiny (1% Fraud).", example: "If a model blindly says 'Safe' for everyone, it gets 99% accuracy but catches 0 frauds!" }
+        ]
       }],
       ["Banking Products and Digital Banking", "Beginner", {
         answer: "Core banking covers accounts, loans, and cards, while digital banking lets customers use them anytime through UPI, mobile apps like YONO, and internet banking.",
         what: "Savings/Current accounts (CASA), home/personal loans, UPI, IMPS, NEFT/RTGS, and digital KYC.",
         why: "Banks want tech officers to understand the actual products they will build software or AI for.",
-        how: "Connect your tech skills to bank products—for example, personalising app offers or checking digital loan applications faster."
+        how: "Connect your tech skills to bank products—for example, personalising app offers or checking digital loan applications faster.",
+        terms: [
+          { term: "CASA", def: "Current Account + Savings Account — low-cost deposits that are the backbone of a bank.", example: "Higher CASA means the bank pays less interest on deposits and earns better profit on loans." },
+          { term: "UPI / IMPS / NEFT / RTGS", def: "India's digital transfer rails for instant retail or high-value payments.", example: "UPI/IMPS = 24x7 instant; RTGS = real-time for ₹2 lakh+; NEFT = half-hourly batches." }
+        ]
       }],
       ["RBI, Monetary Policy and Financial Awareness", "Beginner", {
         answer: "The RBI is India's central bank. It controls inflation and money supply using rates like Repo Rate and sets safety rules for all banks.",
         what: "Key terms: Repo Rate, CRR, SLR, KYC/AML rules, and NPA (loans overdue for 90+ days).",
         why: "Public sector bank panels almost always ask 2 or 3 basic questions about RBI and banking terms.",
-        how: "Keep 1-line meanings ready: Repo Rate is the rate at which RBI lends money to banks; NPA is a loan not paid for 90 days."
+        how: "Keep 1-line meanings ready: Repo Rate is the rate at which RBI lends money to banks; NPA is a loan not paid for 90 days.",
+        terms: [
+          { term: "Repo Rate", def: "The interest rate at which RBI lends short-term money to commercial banks.", example: "When RBI raises Repo Rate, bank loan EMIs usually go up to control inflation." },
+          { term: "NPA (Non-Performing Asset)", def: "A loan where interest or principal is overdue for more than 90 days.", example: "If a borrower misses 3 monthly EMIs (90+ days), the bank marks it as an NPA." }
+        ]
       }],
       ["AI Governance, Privacy and Responsible AI", "Advanced", {
         answer: "Responsible AI means making sure bank AI models are fair, easy to explain, safe with customer data, and follow RBI rules.",
         what: "Explaining why a model gave a result (SHAP), checking for bias, hiding personal info (PII), and keeping human review.",
         why: "A bank cannot reject someone's loan using a black-box AI without being able to explain the reason.",
-        how: "Explain hiding Aadhaar/PAN before sending data to AI, and using explainability tools to show why a credit score was low."
+        how: "Explain hiding Aadhaar/PAN before sending data to AI, and using explainability tools to show why a credit score was low.",
+        terms: [
+          { term: "SHAP (Explainability)", def: "Shows how much each input feature pushed a model's decision up or down.", example: "Loan rejected -> SHAP shows: High existing debt (-40%), Short job history (-20%)." },
+          { term: "PII Masking", def: "Hiding personal identity details before sending data to an AI model.", example: "Masking Aadhaar '1234-5678-9012' to 'XXXX-XXXX-9012' before processing." }
+        ]
       }],
       ["Project Explanation and HR Interview", "Intermediate", {
         answer: "Explain your project like a simple story: what problem existed, what you built, what challenge you solved, and what result it gave.",
         what: "Clear storytelling (Situation, Task, Action, Result) plus why you want to work in a bank.",
         why: "Interviewers check if you truly did the work, speak clearly, and want to stay long-term.",
-        how: "Prepare a 90-second summary for your top 2 projects and one clear reason why you want to apply AI in banking."
+        how: "Prepare a 90-second summary for your top 2 projects and one clear reason why you want to apply AI in banking.",
+        terms: [
+          { term: "STAR Method", def: "Situation -> Task -> Action -> Result: a clean 4-step way to tell any project story.", example: "Situation: Search was slow (4s) -> Action: Added hybrid search -> Result: Cut to 1.4s." }
+        ]
       }]
     ]
   },
@@ -87,73 +134,118 @@ const tracks = {
         answer: "NumPy helps us do fast maths on lists of numbers, while Pandas helps us read, clean, and analyse table data like Excel sheets in Python.",
         what: "Fast array calculations in NumPy; filtering, merging, and grouping tables in Pandas.",
         why: "These two libraries are used daily to prepare customer and transaction data for ML models.",
-        how: "Explain that NumPy is much faster than normal Python loops because it works on whole arrays at once."
+        how: "Explain that NumPy is much faster than normal Python loops because it works on whole arrays at once.",
+        terms: [
+          { term: "Vectorisation (NumPy)", def: "Doing maths on an entire column at once instead of one row at a time.", example: "Adding 18% GST to 10 lakh rows in 0.01s with `prices * 1.18` instead of a for-loop." },
+          { term: "GroupBy (Pandas)", def: "Splitting a table by category and calculating totals or averages.", example: "df.groupby('city')['spend'].sum() gives total card spend per city." }
+        ]
       }],
       ["Probability, Statistics and Hypothesis Testing", "Intermediate", {
         answer: "Hypothesis testing helps us check whether a pattern we see in data is real or just happened by pure luck.",
         what: "Null hypothesis, p-value, false alarms (Type I error), missed cases (Type II error), and A/B testing.",
         why: "Banks use this to test if a new model or offer actually works better than the old one.",
-        how: "Use a simple example: Type I error is blocking a genuine customer; Type II error is missing a real fraudster."
+        how: "Use a simple example: Type I error is blocking a genuine customer; Type II error is missing a real fraudster.",
+        terms: [
+          { term: "p-value (< 0.05)", def: "Measures if a result is likely real or just random luck (under 5% chance of luck = real).", example: "New app button gets 12% more clicks with p = 0.01 -> improvement is real, not luck." },
+          { term: "Type I vs Type II Error", def: "Type I = False Alarm; Type II = Missed Real Case.", example: "Type I: Blocking a genuine user's card. Type II: Letting a real fraudster pass." }
+        ]
       }],
       ["Linear and Logistic Regression", "Intermediate", {
         answer: "Linear regression predicts a continuous number, while logistic regression predicts the chance of a Yes/No outcome between 0 and 1.",
         what: "Simple line-based models where each input feature gets a clear weight showing how much it matters.",
         why: "Banks love logistic regression for credit scorecards because you can easily see why a score went up or down.",
-        how: "Mention checking if input columns are too similar to each other (multicollinearity) before trusting the weights."
+        how: "Mention checking if input columns are too similar to each other (multicollinearity) before trusting the weights.",
+        terms: [
+          { term: "Sigmoid Function", def: "Squashes any number into a probability between 0 and 1 for Logistic Regression.", example: "Score -> 0.85 means 85% chance the loan will default -> Reject or review." },
+          { term: "Multicollinearity", def: "When two input columns carry the same info and confuse the model's weights.", example: "Keeping both Monthly_Income and Annual_Income (= 12 × Monthly) in one linear model." }
+        ]
       }],
       ["Decision Trees, Random Forest and Boosting", "Intermediate", {
         answer: "A decision tree makes choices using Yes/No rules. Random Forest combines many independent trees to stay stable, while Boosting (like XGBoost) builds trees one after another to fix past mistakes.",
         what: "Single tree rules, Bagging (many trees voting together), and Boosting (trees learning from previous errors).",
         why: "Tree models give the best accuracy on banking tables like loan default and fraud data.",
-        how: "Compare simply: Random Forest is easy and safe from overfitting; XGBoost is usually more accurate when tuned well."
+        how: "Compare simply: Random Forest is easy and safe from overfitting; XGBoost is usually more accurate when tuned well.",
+        terms: [
+          { term: "Bagging (Random Forest)", def: "Trains many independent trees on random data slices and takes their majority vote.", example: "Like asking 100 doctors separately and going with the majority opinion." },
+          { term: "Boosting (XGBoost / LightGBM)", def: "Trains trees sequentially where each new tree focuses on fixing the previous tree's mistakes.", example: "Like a student revising only the questions they got wrong in mock tests." }
+        ]
       }],
       ["Clustering and Dimensionality Reduction", "Advanced", {
         answer: "Clustering groups similar customers together without labels, while dimensionality reduction shrinks many columns into fewer key columns without losing much information.",
         what: "K-Means and DBSCAN for grouping; PCA for shrinking many correlated columns.",
         why: "Helps banks group customers for targeted offers and simplify huge datasets.",
-        how: "Say you scale the numbers first, then use the Elbow method to pick how many groups (K) make sense."
+        how: "Say you scale the numbers first, then use the Elbow method to pick how many groups (K) make sense.",
+        terms: [
+          { term: "K-Means Clustering", def: "Splits data into K groups where each point joins the nearest group centre.", example: "Grouping bank users into 3 segments: Savers, Everyday Spenders, and High-Value Travellers." },
+          { term: "PCA (Dimensionality Reduction)", def: "Combines 50 overlapping columns into 5–10 summary columns while keeping key patterns.", example: "Shrinking 30 similar spending columns into 3 main spending trends for faster training." }
+        ]
       }],
       ["Overfitting, Regularisation and Cross-validation", "Intermediate", {
         answer: "Overfitting happens when a model memorises training data instead of learning real patterns. Regularisation keeps the model simple, and cross-validation tests it on unseen splits.",
         what: "Memorising vs generalising, L1/L2 penalties to shrink weights, and K-Fold testing.",
         why: "A model that scores 99% on old data but fails on next month's transactions is dangerous for a bank.",
-        how: "Explain L1 removes useless features, L2 keeps weights small, and Stratified K-Fold keeps the same fraud ratio in every test split."
+        how: "Explain L1 removes useless features, L2 keeps weights small, and Stratified K-Fold keeps the same fraud ratio in every test split.",
+        terms: [
+          { term: "Overfitting", def: "Model memorises training noise—99% on old data, 60% on new data.", example: "Like a student who memorises textbook answers word-for-word but fails unseen exam questions." },
+          { term: "L1 (Lasso) vs L2 (Ridge)", def: "L1 drops useless features to zero; L2 keeps all features but shrinks big weights.", example: "Use L1 when you have 100 columns and only 10 matter; L2 when most columns help a little." }
+        ]
       }],
       ["Confusion Matrix, ROC-AUC and F1", "Intermediate", {
         answer: "A confusion matrix shows right and wrong predictions in a 2x2 table. ROC-AUC shows how well the model separates positive and negative cases across all cut-off scores.",
         what: "True/False Positives and Negatives, ROC-AUC score, and Precision-Recall trade-off.",
         why: "Choosing the right cut-off score decides how many alerts the bank's fraud team has to check daily.",
-        how: "Mention that when fraud cases are very rare, Precision-Recall (PR-AUC) tells the truth better than ROC-AUC."
+        how: "Mention that when fraud cases are very rare, Precision-Recall (PR-AUC) tells the truth better than ROC-AUC.",
+        terms: [
+          { term: "ROC-AUC", def: "Score from 0.5 (random guess) to 1.0 (perfect) showing how well a model ranks positives above negatives.", example: "AUC = 0.92 means 92% of the time a real fraud gets a higher risk score than a safe swipe." },
+          { term: "Threshold Tuning", def: "Moving the cut-off score (e.g. 0.5 -> 0.8) to control how many alerts are raised.", example: "Raising fraud cut-off from 0.5 to 0.8 reduces false alarms for genuine cardholders." }
+        ]
       }],
       ["SQL and Data Warehousing", "Intermediate", {
         answer: "SQL fetches and combines data from tables, while a data warehouse stores years of clean historical bank data in one place for reporting and AI.",
         what: "Fact and dimension tables, ETL (extract-transform-load) pipelines, indexes, and CTEs in SQL.",
         why: "AI managers work directly with data warehouses to pull training data without slowing down live banking apps.",
-        how: "Explain the difference simply: live banking systems (OLTP) handle daily transactions; warehouses (OLAP) are built for heavy analysis."
+        how: "Explain the difference simply: live banking systems (OLTP) handle daily transactions; warehouses (OLAP) are built for heavy analysis.",
+        terms: [
+          { term: "OLTP vs OLAP", def: "OLTP runs fast live transactions; OLAP runs heavy historical reports and ML queries.", example: "UPI swipe hits OLTP in milliseconds; monthly fraud trend report runs on OLAP warehouse." },
+          { term: "ETL Pipeline", def: "Extract raw data -> Transform/clean it -> Load it into the warehouse.", example: "Nightly job pulling ATM, UPI, and Branch logs into one clean analytics table." }
+        ]
       }],
       ["Fraud Detection and Anomaly Detection", "Advanced", {
         answer: "Fraud detection uses models trained on past fraud to catch known tricks, plus anomaly detection to spot brand-new, unusual behaviour.",
         what: "Velocity checks (too many swipes fast), Isolation Forest, anomaly scores, and real-time risk scoring.",
         why: "Fraudsters keep changing methods, so relying only on old fraud examples misses new attacks.",
-        how: "Describe a smart two-step flow: fast rules + ML risk score in under 50ms, then human review for borderline cases."
+        how: "Describe a smart two-step flow: fast rules + ML risk score in under 50ms, then human review for borderline cases.",
+        terms: [
+          { term: "Velocity Check", def: "Counting how fast transactions happen in a short window.", example: "5 card swipes in 2 minutes from two different cities -> instant high-risk alert." },
+          { term: "Isolation Forest", def: "An unsupervised model that isolates rare, weird data points quickly.", example: "Spotting a brand-new scam pattern that never appeared in past labelled fraud data." }
+        ]
       }],
       ["Credit Risk and Default Prediction", "Advanced", {
         answer: "Credit risk models predict how likely a borrower is to miss payments (PD) and how much money the bank could lose if they do (LGD).",
         what: "Probability of Default (PD), Loss Given Default (LGD), Exposure at Default (EAD), and credit scorecards.",
         why: "Helps the bank approve good loans faster and keep bad loans (NPAs) low.",
-        how: "Explain balancing good accuracy with clear reasons so loan officers understand why an application was flagged."
+        how: "Explain balancing good accuracy with clear reasons so loan officers understand why an application was flagged.",
+        terms: [
+          { term: "PD / LGD / EAD", def: "PD = chance of default; EAD = amount owed at default; LGD = % of money lost after recovery.", example: "₹10L loan (EAD) with 5% default chance (PD) and 40% loss after collateral sale (LGD)." }
+        ]
       }],
       ["Banking Awareness, RBI and KYC", "Beginner", {
         answer: "KYC checks who the customer is, AML watches for illegal money movement, and the RBI sets the rules that banks must follow for both.",
         what: "Customer identity checks (e-KYC), Suspicious Transaction Reports (STR), and RBI digital lending guidelines.",
         why: "AI managers must make sure automated systems never break KYC, AML, or fair-lending rules.",
-        how: "Connect it to AI: ML helps match duplicate identities and cuts down false alarms in AML monitoring."
+        how: "Connect it to AI: ML helps match duplicate identities and cuts down false alarms in AML monitoring.",
+        terms: [
+          { term: "KYC vs AML", def: "KYC verifies customer identity; AML monitors money flow for illegal activity.", example: "Aadhaar/PAN check at signup is KYC; flagging sudden ₹50L cash deposits is AML." }
+        ]
       }],
       ["ML Model Deployment and Monitoring", "Advanced", {
         answer: "Deployment puts a trained model live as an API or batch job, and monitoring watches it over time to catch when incoming data changes and accuracy drops.",
         what: "Serving models with FastAPI + Docker, tracking data drift (input changes), and retraining on fresh data.",
         why: "Customer habits and fraud patterns change over time—an unmonitored model quietly gets worse.",
-        how: "Mention tracking input feature shifts (like PSI) and prediction accuracy, and setting alerts to retrain when drift crosses a limit."
+        how: "Mention tracking input feature shifts (like PSI) and prediction accuracy, and setting alerts to retrain when drift crosses a limit.",
+        terms: [
+          { term: "Data Drift vs Concept Drift", def: "Data drift = user inputs changed; Concept drift = the relationship between input and answer changed.", example: "Festival season spend spikes = Data drift; fraudsters invent a new trick = Concept drift." }
+        ]
       }]
     ]
   },
@@ -166,79 +258,124 @@ const tracks = {
         answer: "Modern JavaScript uses ES6+ features and Promises or async/await so the code can wait for network or database calls without freezing.",
         what: "let/const, arrow functions, closures, Promises, async/await, and Promise.all.",
         why: "Strong JavaScript basics are always tested before moving to Node.js or React questions.",
-        how: "Explain async/await with try/catch for clean error handling, and give a simple example of a closure."
+        how: "Explain async/await with try/catch for clean error handling, and give a simple example of a closure.",
+        terms: [
+          { term: "Closure", def: "A function that remembers variables from its outer function even after the outer function finishes.", example: "A rate-limiter function remembering `requestCount` across multiple API calls." },
+          { term: "Promise.all vs allSettled", def: "Promise.all fails fast if any one call fails; allSettled waits for all and tells you which succeeded or failed.", example: "Loading User Profile + Notifications + Balance together—allSettled still shows Profile even if Notifications fails." }
+        ]
       }],
       ["Node.js Event Loop and Concurrency", "Intermediate", {
         answer: "Node.js handles thousands of users on a single main thread by handing off slow tasks like database or file reads to the background and running callbacks when they finish.",
         what: "Call stack, Promise microtasks, timers/I/O phases, and Worker Threads for heavy CPU work.",
         why: "Interviewers ask this to check if you know how to avoid freezing the server for all users.",
-        how: "Say clearly: Node.js is great for I/O, and if we have heavy CPU work like PDF generation, we move it to Worker Threads or a job queue."
+        how: "Say clearly: Node.js is great for I/O, and if we have heavy CPU work like PDF generation, we move it to Worker Threads or a job queue.",
+        terms: [
+          { term: "Non-blocking I/O", def: "Starting a slow database/API call and serving other users while waiting for the reply.", example: "Like a waiter taking Table 2's order while Table 1's food is cooking in the kitchen." },
+          { term: "Worker Threads", def: "Separate background threads in Node.js for heavy CPU calculations.", example: "Generating a 50-page PDF report or resizing images without freezing login APIs." }
+        ]
       }],
       ["Express.js and REST API Design", "Beginner", {
         answer: "A clean REST API uses clear resource URLs, proper HTTP methods (GET, POST, PUT, DELETE), right status codes, input checks, and consistent error messages.",
         what: "Routes, middleware, status codes (200, 400, 401, 404, 500), pagination, and schema validation.",
         why: "Government platforms serve huge traffic and connect with many departments, so APIs must be clean and predictable.",
-        how: "Walk through your request flow: logging -> rate limit -> auth check -> input validation -> controller -> central error handler."
+        how: "Walk through your request flow: logging -> rate limit -> auth check -> input validation -> controller -> central error handler.",
+        terms: [
+          { term: "Middleware", def: "Functions that run in order before your route handler (for logging, auth, validation).", example: "Auth middleware checks the JWT token before `/api/profile` runs." },
+          { term: "HTTP Status Codes", def: "Standard 3-digit codes telling the client what happened.", example: "200 OK, 201 Created, 400 Bad Input, 401 Not Logged In, 404 Not Found, 500 Server Error." }
+        ]
       }],
       ["Authentication: JWT, OAuth and Sessions", "Intermediate", {
         answer: "Sessions store login state on the server, JWTs carry signed user info in a token, and OAuth lets users log in safely through a trusted provider.",
         what: "Access vs refresh tokens, HttpOnly cookies, role-based access (RBAC), and password hashing.",
         why: "E-governance portals handle sensitive citizen data, so login and permissions must be rock solid.",
-        how: "Explain keeping access tokens short-lived, storing refresh tokens in HttpOnly Secure cookies, and checking user roles in middleware."
+        how: "Explain keeping access tokens short-lived, storing refresh tokens in HttpOnly Secure cookies, and checking user roles in middleware.",
+        terms: [
+          { term: "JWT (JSON Web Token)", def: "A digitally signed token carrying user ID & role so servers can verify it without hitting the DB every time.", example: "Short-lived 15-min Access Token in header + 7-day Refresh Token in an HttpOnly cookie." },
+          { term: "RBAC (Role-Based Access)", def: "Giving permissions by role instead of per user.", example: "Citizen can view own certificate; Officer can approve; Admin can manage users." }
+        ]
       }],
       ["SQL Joins, Indexing and Transactions", "Intermediate", {
         answer: "Indexes work like a book's index so the database finds rows fast without reading the whole table. Transactions make sure multi-step updates either all succeed or all cancel cleanly.",
         what: "B-Tree indexes, EXPLAIN ANALYZE, ACID transactions, and avoiding repeated N+1 queries.",
         why: "Slow queries and half-completed updates (like money deducted but order not saved) are top production bugs.",
-        how: "Explain fixing a slow query: run EXPLAIN ANALYZE, spot full table scans, and add a targeted index."
+        how: "Explain fixing a slow query: run EXPLAIN ANALYZE, spot full table scans, and add a targeted index.",
+        terms: [
+          { term: "Database Index", def: "A fast lookup structure (like a book's index) that avoids scanning every row.", example: "Adding an index on `user_id` cuts a 10-lakh-row query from 800ms down to 3ms." },
+          { term: "ACID Transaction", def: "All-or-nothing rule: if step 2 fails, step 1 rolls back automatically.", example: "Bank transfer: debit ₹5,000 from A and credit ₹5,000 to B—never half-done." }
+        ]
       }],
       ["MongoDB Data Modelling and Aggregation", "Intermediate", {
         answer: "In MongoDB, we design documents around how the app reads data—putting related small data inside one document for speed, or linking separate collections when data grows large.",
         what: "Embedding vs referencing, aggregation pipelines ($match, $group, $lookup), and compound indexes.",
         why: "Useful for flexible forms, logs, or citizen applications where fields vary.",
-        how: "Mention putting $match and $limit at the start of an aggregation pipeline so MongoDB uses indexes early."
+        how: "Mention putting $match and $limit at the start of an aggregation pipeline so MongoDB uses indexes early.",
+        terms: [
+          { term: "Embed vs Reference", def: "Embed = store inside the same document; Reference = store ID and link to another collection.", example: "Embed 2–3 user addresses inside User doc; Reference 10,000+ orders in an Orders collection." }
+        ]
       }],
       ["Redis Caching and Session Management", "Advanced", {
         answer: "Redis is an ultra-fast in-memory store used to cache frequent data, store login sessions, and control API rate limits so the main database doesn't get overloaded.",
         what: "Cache-aside pattern, expiry times (TTL), cache clearing on updates, and rate limiting.",
         why: "Protects the database during sudden traffic spikes on public portals.",
-        how: "Explain cache-aside: check Redis first -> if missing, read DB and save to Redis with a TTL -> clear or update Redis when data changes."
+        how: "Explain cache-aside: check Redis first -> if missing, read DB and save to Redis with a TTL -> clear or update Redis when data changes.",
+        terms: [
+          { term: "Cache-Aside + TTL", def: "Check Redis first; on miss, fetch DB and save in Redis with an expiry time (TTL).", example: "Caching homepage stats for 60 seconds so 50,000 users don't hit PostgreSQL at once." }
+        ]
       }],
       ["Microservices and API Gateway", "Advanced", {
         answer: "Microservices split a big app into smaller independent services, while an API Gateway acts as one front door that handles routing, login checks, and rate limits.",
         what: "Independent services, REST/gRPC vs message queues (Kafka/RabbitMQ), circuit breakers, and API Gateway.",
         why: "Large platforms connect multiple departments and need one failing part not to crash the whole site.",
-        how: "Give a practical answer: start with a clean modular monolith for small teams, and split into microservices only when scale demands it."
+        how: "Give a practical answer: start with a clean modular monolith for small teams, and split into microservices only when scale demands it.",
+        terms: [
+          { term: "API Gateway", def: "Single entry point in front of microservices that handles auth, routing, and rate limiting.", example: "Routes `/auth/*` to Auth Service and `/payments/*` to Payment Service." },
+          { term: "Circuit Breaker", def: "Stops calling a failing service temporarily so the whole app doesn't hang.", example: "If SMS service times out 5 times, skip it for 30s and show a fallback instead of crashing." }
+        ]
       }],
       ["React Props, State and Hooks", "Beginner", {
         answer: "Props pass data from parent to child, state holds data that changes inside a component, and hooks like useState and useEffect manage state and side effects.",
         what: "Component tree, useState, useEffect, controlled inputs, and avoiding extra re-renders.",
         why: "Core skills needed to build smooth, bug-free user interfaces.",
-        how: "Mention cleaning up timers or listeners inside useEffect's return function and lifting state up when two components share data."
+        how: "Mention cleaning up timers or listeners inside useEffect's return function and lifting state up when two components share data.",
+        terms: [
+          { term: "Props vs State", def: "Props are read-only inputs passed from parent; State is mutable data owned by the component.", example: "Button `label='Save'` is a prop; `isLoading = true/false` is state." }
+        ]
       }],
       ["Next.js Routing and Rendering", "Intermediate", {
         answer: "Next.js makes React apps fast and SEO-friendly by letting pages load pre-built (SSG) or rendered on the server (SSR) instead of only in the browser.",
         what: "App Router, Server vs Client Components, SSG (build time), and SSR (per request).",
         why: "Public portals need fast first-page load, good Google search visibility, and smaller browser downloads.",
-        how: "Say: use SSG for static info pages, SSR for live user dashboards, and Client Components only where clicks/state happen."
+        how: "Say: use SSG for static info pages, SSR for live user dashboards, and Client Components only where clicks/state happen.",
+        terms: [
+          { term: "SSG vs SSR", def: "SSG builds HTML once at deploy time; SSR builds fresh HTML on every request.", example: "Use SSG for 'About Scheme' pages; use SSR for a user's live application status." }
+        ]
       }],
       ["Docker Images, Containers and Volumes", "Beginner", {
         answer: "A Docker image is a packaged blueprint of your app and its tools, a container is the running app built from it, and a volume keeps data safe even if the container restarts.",
         what: "Dockerfile, multi-stage builds, docker-compose, and persistent volumes.",
         why: "Makes sure the app runs the exact same way on your laptop, staging, and production servers.",
-        how: "Mention using multi-stage builds and .dockerignore to keep production images small and fast."
+        how: "Mention using multi-stage builds and .dockerignore to keep production images small and fast.",
+        terms: [
+          { term: "Docker Volume", def: "Persistent storage outside the container so database data isn't lost on restart.", example: "Mounting `/var/lib/postgresql/data` to a volume keeps DB records safe across updates." }
+        ]
       }],
       ["AWS, CI/CD, Nginx and Monitoring", "Advanced", {
         answer: "CI/CD automatically tests and deploys code on every push, Nginx safely routes web traffic with SSL, and monitoring tracks server health, logs, and errors.",
         what: "EC2/ECS, S3, GitHub Actions, Nginx reverse proxy, and CloudWatch/Grafana.",
         why: "Senior developers are expected to know how code goes live and stays healthy in production.",
-        how: "Trace the flow: git push -> CI runs tests -> builds Docker image -> deploys behind Nginx with health checks."
+        how: "Trace the flow: git push -> CI runs tests -> builds Docker image -> deploys behind Nginx with health checks.",
+        terms: [
+          { term: "Reverse Proxy (Nginx)", def: "Sits in front of your Node/Python app, handles HTTPS/SSL, and forwards traffic safely.", example: "Nginx listens on port 443 (HTTPS) and forwards requests to Node.js on port 3000." }
+        ]
       }],
       ["System Design: Scalable API", "Advanced", {
         answer: "A scalable API runs multiple stateless servers behind a load balancer, uses Redis to cache hot reads, scales the database with read replicas, and pushes slow work to background queues.",
         what: "Load balancers, horizontal scaling, caching, DB read replicas, queues, and idempotency.",
         why: "Tests how you handle sudden heavy load, like exam result day on a government portal.",
-        how: "Answer in 4 clear steps: clarify traffic size -> draw main blocks -> spot bottlenecks (DB/slow tasks) -> explain trade-offs."
+        how: "Answer in 4 clear steps: clarify traffic size -> draw main blocks -> spot bottlenecks (DB/slow tasks) -> explain trade-offs.",
+        terms: [
+          { term: "Idempotency Key", def: "A unique request ID ensuring retrying a failed request never runs the action twice.", example: "If user clicks 'Pay ₹500' twice on slow internet, same key prevents double deduction." }
+        ]
       }]
     ]
   },
@@ -251,25 +388,38 @@ const tracks = {
         answer: "LLMs generate text by predicting the next word piece (token) based on context. The context window is the maximum text the model can read and reply with in one go.",
         what: "Tokens (word pieces), context window limit, temperature (creativity), and response speed (TTFT).",
         why: "Cost, speed, and cut-off errors all depend on how many tokens you send in the prompt.",
-        how: "Explain that 1 token is roughly 0.75 words, and stuffing too much text slows the model down and increases cost."
+        how: "Explain that 1 token is roughly 0.75 words, and stuffing too much text slows the model down and increases cost.",
+        terms: [
+          { term: "Token & Context Window", def: "A token is ~¾ of a word; context window is the max tokens (input + output) an LLM can hold at once.", example: "A 100-page PDF might be 50,000 tokens—if your prompt + history exceeds the limit, older text gets cut off." },
+          { term: "Temperature", def: "Controls creativity: 0 = strict/factual, 0.8+ = creative/varied.", example: "Use temperature = 0 for SQL/JSON extraction; 0.7 for writing marketing copy." }
+        ]
       }],
       ["Prompt Engineering and Structured Output", "Beginner", {
         answer: "Prompt engineering means writing clear instructions and examples so the AI gives reliable answers—especially strict JSON format when our backend code needs to read it.",
         what: "System prompts, few-shot examples, and forcing valid JSON using schemas like Pydantic.",
         why: "Backend code crashes if the AI replies with a paragraph when the app expects structured JSON.",
-        how: "Say you use structured output schemas, give clear rules for what to do when info is missing, and keep prompts short."
+        how: "Say you use structured output schemas, give clear rules for what to do when info is missing, and keep prompts short.",
+        terms: [
+          { term: "Few-Shot Prompting", def: "Giving 2–3 input/output examples inside the prompt so the LLM copies your exact style.", example: "Showing 2 examples of turning customer complaints into `{category, urgency}` JSON." }
+        ]
       }],
       ["Embeddings and Vector Databases", "Intermediate", {
         answer: "Embeddings turn text into lists of numbers that capture meaning, and vector databases store those numbers so we can quickly find text with similar meaning.",
         what: "Meaning-based search using cosine similarity and vector stores like pgvector, Qdrant, or FAISS.",
         why: "Keyword search misses answers when users ask with different words; vector search understands the meaning.",
-        how: "Mention using the exact same embedding model for saving and searching, and adding metadata filters to narrow results."
+        how: "Mention using the exact same embedding model for saving and searching, and adding metadata filters to narrow results.",
+        terms: [
+          { term: "Embeddings", def: "Turning sentences into number lists (vectors) so similar meanings sit close together.", example: "'Reset password' and 'Forgot login PIN' have different words, but their vectors sit very close." }
+        ]
       }],
       ["Chunking and Metadata Strategy", "Intermediate", {
         answer: "Chunking breaks big documents into smaller pieces so search stays focused, while metadata tags (like date, department, or page number) help filter the right documents.",
         what: "Splitting text into 400–800 token chunks with small overlap, keeping headings, and tagging source info.",
         why: "Poor chunking is the #1 reason RAG systems give incomplete or wrong answers.",
-        how: "Say you keep 10–15% overlap between chunks so sentences aren't cut in half, and attach document title/page metadata."
+        how: "Say you keep 10–15% overlap between chunks so sentences aren't cut in half, and attach document title/page metadata.",
+        terms: [
+          { term: "Chunk Overlap", def: "Repeating the last 50–80 tokens of Chunk 1 at the start of Chunk 2 so context isn't sliced in half.", example: "If a rule spans across two paragraphs, overlap ensures at least one chunk keeps the full rule." }
+        ]
       }],
       ["RAG Pipeline and Hybrid Retrieval", "Intermediate", {
         answer: "RAG searches your own documents first and gives the matching parts to the LLM so it answers using real facts. Hybrid retrieval mixes meaning search with exact keyword search.",
@@ -285,13 +435,20 @@ const tracks = {
         answer: "Reranking double-checks the top search results to put the best ones first. Grounding forces the AI to stick only to those facts, and evaluation measures if search and answers are accurate.",
         what: "Cross-encoder reranker, source citations, and checking Context Recall and Faithfulness.",
         why: "You can't fix a RAG app unless you measure whether the problem is bad search or bad answering.",
-        how: "Say: fetch top 20 fast -> rerank to top 5 best chunks -> tell the LLM to say 'I don't know' if the answer isn't in those chunks."
+        how: "Say: fetch top 20 fast -> rerank to top 5 best chunks -> tell the LLM to say 'I don't know' if the answer isn't in those chunks.",
+        terms: [
+          { term: "Reranker (Cross-Encoder)", def: "A smarter second-stage scorer that reads the question + each chunk together to pick the best 5.", example: "Vector search pulls 20 rough matches in 20ms; Reranker picks the exact top 5 with the answer." },
+          { term: "Grounding / Faithfulness", def: "Ensuring the LLM's answer comes 100% from the retrieved text without making things up.", example: "If retrieved policy doesn't mention travel allowance, AI says 'Not mentioned in policy' instead of guessing." }
+        ]
       }],
       ["LangChain and LangGraph", "Intermediate", {
         answer: "LangChain helps us connect AI tools, while LangGraph helps us build AI agents that can perform multiple tasks, remember information, and make decisions.",
         what: "LangChain connects prompts, models, and tools in simple chains; LangGraph builds step-by-step agent workflows with loops, memory, and decision branches.",
         why: "Real AI apps often need retries, branching decisions, and memory—not just one straight prompt-to-answer call.",
-        how: "Explain with an example: use LangChain for simple Q&A chains, and LangGraph when an agent needs to search, check quality, retry if needed, and decide the next step."
+        how: "Explain with an example: use LangChain for simple Q&A chains, and LangGraph when an agent needs to search, check quality, retry if needed, and decide the next step.",
+        terms: [
+          { term: "LangChain vs LangGraph", def: "LangChain = straight-line steps (A -> B -> C); LangGraph = smart loop with memory and decisions.", example: "LangGraph: Search docs -> If answer weak, rewrite query & search again -> Reply only when confident." }
+        ]
       }],
       ["Agentic AI, Tool Calling and MCP", "Advanced", {
         answer: "An AI agent uses an LLM to plan steps, call external tools or APIs, read the results, and decide what to do next. MCP is a standard way to connect AI models to those tools and data.",
@@ -307,7 +464,10 @@ const tracks = {
         answer: "Memory lets an AI agent remember the current chat and past user preferences, while human-in-the-loop pauses the agent to ask a person before doing anything risky.",
         what: "Short-term chat state, long-term saved memory, and approval pauses before write actions.",
         why: "Stops the AI from forgetting context or making irreversible mistakes like submitting a form or payment without permission.",
-        how: "Explain saving conversation state in Redis/Postgres and adding an approval check before any external write or update."
+        how: "Explain saving conversation state in Redis/Postgres and adding an approval check before any external write or update.",
+        terms: [
+          { term: "Human-in-the-loop (HITL)", def: "Pausing an AI agent for human 'Approve / Reject' before running sensitive actions.", example: "AI drafts a refund of ₹15,000, pauses, and sends it only after the bank officer clicks Approve." }
+        ]
       }],
       ["STT, TTS and Voicebot Architecture", "Intermediate", {
         answer: "A voice AI bot listens using Speech-to-Text (STT), thinks with an LLM agent, and replies immediately using streaming Text-to-Speech (TTS) over a fast audio connection.",
@@ -326,13 +486,19 @@ const tracks = {
         answer: "FastAPI is a fast, modern Python web framework that checks input data automatically and handles many AI requests at once using async/await.",
         what: "Async endpoints, Pydantic data checks, streaming responses (SSE), and auto-generated API docs.",
         why: "AI apps spend most of their time waiting for LLM or database replies, so async APIs handle way more users smoothly.",
-        how: "Say you use async HTTP clients inside async routes and stream tokens to the frontend so users don't stare at a blank screen."
+        how: "Say you use async HTTP clients inside async routes and stream tokens to the frontend so users don't stare at a blank screen.",
+        terms: [
+          { term: "SSE (Server-Sent Events)", def: "Streams AI words one-by-one to the browser as they are generated.", example: "Just like ChatGPT typing words live instead of making you wait 8 seconds for the full answer." }
+        ]
       }],
       ["Docker, Kubernetes and AWS Deployment", "Advanced", {
         answer: "Docker packages AI apps cleanly with all Python libraries, while Kubernetes or AWS ECS runs, scales, and restarts them automatically in the cloud.",
         what: "Containers, health checks, autoscaling, secret keys management, and separating light APIs from heavy AI workers.",
         why: "AI services have large dependencies and need reliable scaling when user traffic grows.",
-        how: "Explain keeping the web API lightweight and running heavy embedding or model jobs on separate scalable workers."
+        how: "Explain keeping the web API lightweight and running heavy embedding or model jobs on separate scalable workers.",
+        terms: [
+          { term: "Liveness & Readiness Probes", def: "Health checks that tell Kubernetes if a container is alive and ready to receive traffic.", example: "If an AI worker freezes due to memory overflow, Kubernetes restarts it automatically." }
+        ]
       }],
       ["Latency, Cost, Observability and Guardrails", "Advanced", {
         answer: "To keep AI fast, cheap, and safe, we cache common answers, use smaller models for simple tasks, log every token/cost, and block sensitive data or prompt attacks with guardrails.",
@@ -348,7 +514,10 @@ const tracks = {
         answer: "Walk through your AI project clearly: the problem, how data flows from user to RAG/agent and back, how you tested accuracy, and how you improved speed or cost.",
         what: "End-to-end architecture, failure handling, evaluation results, and real numbers.",
         why: "NeGD AI interviews care most about whether you have actually built and fixed real AI systems.",
-        how: "Share concrete results—for example, cutting response time from 4 seconds to 1.4 seconds using hybrid search and streaming."
+        how: "Share concrete results—for example, cutting response time from 4 seconds to 1.4 seconds using hybrid search and streaming.",
+        terms: [
+          { term: "Before -> After Metric", def: "Showing real numbers for how your engineering fix improved the system.", example: "Added Redis semantic cache + streaming -> p95 latency dropped from 4.2s to 1.3s and LLM cost fell 35%." }
+        ]
       }]
     ]
   },
@@ -361,73 +530,112 @@ const tracks = {
         answer: "Computer networks send data across computers using rules like TCP/IP, while HTTP/HTTPS is the web rule used by browsers and apps to talk to servers safely.",
         what: "OSI/TCP-IP layers, DNS, TCP vs UDP, HTTP status codes, and HTTPS encryption.",
         why: "Basic networking is always asked in Bank IT / Specialist Officer interviews.",
-        how: "Be ready to explain what happens when you open a website: DNS finds the IP -> TCP connects -> TLS secures it -> HTTP loads the page."
+        how: "Be ready to explain what happens when you open a website: DNS finds the IP -> TCP connects -> TLS secures it -> HTTP loads the page.",
+        terms: [
+          { term: "TCP vs UDP", def: "TCP checks that every data packet arrives in order; UDP sends fast without checking.", example: "Banking & web pages use TCP (no missing digits); live video/voice calls use UDP for speed." },
+          { term: "DNS & HTTPS", def: "DNS turns a domain name into an IP address; HTTPS encrypts the traffic with TLS.", example: "Typing `sbi.co.in` -> DNS gives IP -> TLS locks the connection so hackers can't read passwords." }
+        ]
       }],
       ["Operating Systems and Linux", "Beginner", {
         answer: "An Operating System manages the computer's CPU, memory, and files. Linux is the most common server OS used to run banking and cloud applications.",
         what: "Processes vs threads, virtual memory, deadlocks, file permissions, and basic Linux commands (ps, top, grep, chmod).",
         why: "Helps you manage servers and debug production issues when an app slows down or crashes.",
-        how: "Keep deadlock's 4 conditions simple and know basic Linux commands to check running processes, disk space, and logs."
+        how: "Keep deadlock's 4 conditions simple and know basic Linux commands to check running processes, disk space, and logs.",
+        terms: [
+          { term: "Process vs Thread", def: "A process is a separate running program with its own memory; threads share memory inside one process.", example: "Chrome browser is a process; each tab or background download inside it can run as threads." },
+          { term: "Deadlock", def: "Two tasks waiting forever for each other to release a resource.", example: "Account A locked by Task 1 waiting for B, while Account B is locked by Task 2 waiting for A." }
+        ]
       }],
       ["DBMS, SQL and Normalisation", "Intermediate", {
         answer: "A DBMS stores data safely with strict rules (ACID). Normalisation organises tables to avoid duplicate data, and SQL is used to read and update that data.",
         what: "Primary/Foreign keys, 1NF to 3NF normalisation, ACID rules, indexes, and SQL joins.",
         why: "Core banking software depends on relational databases where account balances can never go wrong.",
-        how: "Explain 3NF simply: every non-key column should depend only on the primary key—not on another column."
+        how: "Explain 3NF simply: every non-key column should depend only on the primary key—not on another column.",
+        terms: [
+          { term: "Normalisation (1NF–3NF)", def: "Splitting messy tables into clean linked tables so the same data isn't repeated everywhere.", example: "Storing Branch Address once in a `Branches` table instead of repeating it in 10 lakh customer rows." }
+        ]
       }],
       ["Data Structures and Algorithms", "Intermediate", {
         answer: "Data structures are smart ways to organise data (like arrays, hash maps, trees), and algorithms are step-by-step methods to solve problems fast using less memory.",
         what: "Arrays, HashMaps, Stacks/Queues, Trees, searching/sorting, and Big-O speed notation.",
         why: "Tests clear logical thinking and ability to write fast, clean code.",
-        how: "Always mention time and space complexity (Big-O) and check edge cases like empty lists or duplicate values."
+        how: "Always mention time and space complexity (Big-O) and check edge cases like empty lists or duplicate values.",
+        terms: [
+          { term: "HashMap vs Array", def: "Array looks up by position; HashMap looks up by key in O(1) instant time.", example: "Finding a customer by `account_no` in a HashMap takes 1 step instead of scanning 1 lakh array items." }
+        ]
       }],
       ["Python and JavaScript Fundamentals", "Beginner", {
         answer: "Python is great for backend scripts, data, and AI, while JavaScript powers interactive websites and Node.js backend APIs.",
         what: "Variables, loops, functions, OOP basics, error handling, and async code.",
         why: "Many IT/AI officer roles expect you to be comfortable with both backend scripting and web basics.",
-        how: "Compare simply: Python is easy and dominant in AI/data; JavaScript runs in every browser and handles async web APIs well with Node.js."
+        how: "Compare simply: Python is easy and dominant in AI/data; JavaScript runs in every browser and handles async web APIs well with Node.js.",
+        terms: [
+          { term: "OOP (Encapsulation / Inheritance)", def: "Grouping data and functions into classes so code is reusable and clean.", example: "A `BankAccount` class with private `balance` and safe `deposit()` / `withdraw()` methods." }
+        ]
       }],
       ["Cybersecurity, Encryption and IAM", "Intermediate", {
         answer: "Cybersecurity protects bank systems by scrambling data with encryption, limiting who can access what (IAM), and blocking common web attacks.",
         what: "AES/RSA encryption, password hashing (bcrypt), MFA, role-based access, SQL injection, and XSS.",
         why: "Banks are prime targets for hackers, so security basics are mandatory for every IT officer.",
-        how: "Explain stopping SQL injection using parameterised queries, and never storing plain passwords—always hash them with salt."
+        how: "Explain stopping SQL injection using parameterised queries, and never storing plain passwords—always hash them with salt.",
+        terms: [
+          { term: "Encryption vs Hashing", def: "Encryption is two-way (can be decrypted with a key); Hashing is one-way (cannot be reversed).", example: "Encrypt Aadhaar in DB so authorised apps can read it; Hash passwords with bcrypt so nobody can read them." },
+          { term: "SQL Injection", def: "Hacker typing SQL code into a login box to trick the database.", example: "Using parameterised queries (`WHERE email = $1`) stops `' OR 1=1 --` attacks completely." }
+        ]
       }],
       ["Cloud Computing and Virtualisation", "Intermediate", {
         answer: "Virtualisation splits one physical server into multiple virtual machines, while cloud computing lets us rent servers, storage, and AI services on demand.",
         what: "IaaS/PaaS/SaaS, VMs vs Docker containers, private vs public cloud, and disaster recovery backups.",
         why: "Modern banks use private and hybrid clouds to handle heavy traffic safely.",
-        how: "Explain VM vs container simply: a VM runs a whole separate OS; a container shares the host OS so it is lighter and starts in seconds."
+        how: "Explain VM vs container simply: a VM runs a whole separate OS; a container shares the host OS so it is lighter and starts in seconds.",
+        terms: [
+          { term: "IaaS / PaaS / SaaS", def: "IaaS = rent raw servers (EC2); PaaS = rent app platform (App Engine); SaaS = ready software (Gmail).", example: "Renting AWS EC2 to host your own Docker app is IaaS; using Microsoft 365 for email is SaaS." }
+        ]
       }],
       ["AI, ML and Generative AI Basics", "Intermediate", {
         answer: "AI is the broad idea of smart machines, ML learns patterns from past data, and GenAI creates new text, code, or summaries using large language models.",
         what: "Supervised/unsupervised ML, neural networks, LLMs, RAG, and real banking use cases.",
         why: "Banks now ask GenAI basics alongside regular IT questions.",
-        how: "Give easy banking examples: ML predicts loan default or fraud; GenAI + RAG helps staff search bank policies quickly."
+        how: "Give easy banking examples: ML predicts loan default or fraud; GenAI + RAG helps staff search bank policies quickly.",
+        terms: [
+          { term: "ML vs GenAI", def: "Traditional ML predicts numbers or labels (Yes/No); GenAI generates new text, code, or summaries.", example: "ML predicts 'Fraud = Yes/No'; GenAI + RAG answers 'What is the RBI rule for gold loans?'" }
+        ]
       }],
       ["APIs, Microservices and System Design", "Advanced", {
         answer: "APIs let different apps talk cleanly, microservices split big systems into smaller parts, and system design keeps everything fast and running even when traffic spikes.",
         what: "REST APIs, rate limiting, caching, message queues, and avoiding duplicate payments.",
         why: "Digital banking services must stay online 24x7 without losing transactions.",
-        how: "Mention timeouts, retries with backoff, and idempotency keys so retrying a failed payment never charges a customer twice."
+        how: "Mention timeouts, retries with backoff, and idempotency keys so retrying a failed payment never charges a customer twice.",
+        terms: [
+          { term: "Rate Limiting", def: "Capping how many requests one user/IP can make per minute to stop abuse.", example: "Allowing max 5 OTP requests per minute per phone number." }
+        ]
       }],
       ["Banking Awareness and RBI", "Beginner", {
         answer: "Knowing basic banking operations, RBI rules, and compliance helps IT officers build software that actually fits bank policies.",
         what: "RBI's role, Repo/CRR/SLR, NPA meaning, KYC/AML, and priority sector lending.",
         why: "Bank interview panels check if technical candidates understand the banking domain.",
-        how: "Keep 3 or 4 basic RBI/banking terms ready and link them to how technology helps compliance."
+        how: "Keep 3 or 4 basic RBI/banking terms ready and link them to how technology helps compliance.",
+        terms: [
+          { term: "CRR & SLR", def: "CRR = cash banks must keep with RBI; SLR = safe liquid assets (gold/govt bonds) banks must hold.", example: "If RBI raises CRR, banks have slightly less cash left to give out as loans." }
+        ]
       }],
       ["Digital Payments, UPI and FinTech", "Beginner", {
         answer: "India's digital payment network (UPI, IMPS, NEFT, RTGS) lets people and businesses send money safely and instantly through NPCI and RBI rules.",
         what: "How UPI works (user app -> PSP -> NPCI -> banks), NEFT vs RTGS vs IMPS, and e-Rupee.",
         why: "UPI handles massive daily volume and is the biggest source of real-time fraud monitoring in banks.",
-        how: "Explain clearly: NEFT runs in batches, RTGS is instant for high amounts, and UPI/IMPS are 24x7 instant for everyday payments."
+        how: "Explain clearly: NEFT runs in batches, RTGS is instant for high amounts, and UPI/IMPS are 24x7 instant for everyday payments.",
+        terms: [
+          { term: "UPI Flow (NPCI)", def: "NPCI acts as the central switch connecting the sender's bank and receiver's bank in real time.", example: "You scan a QR on GPay -> PSP app -> NPCI switch -> Sender Bank debits -> Receiver Bank credits in ~1 second." }
+        ]
       }],
       ["Technical Interview and HR", "Intermediate", {
         answer: "Combine simple, clear technical answers with honest communication, calmness, and a genuine interest in growing with the bank.",
         what: "Self-introduction, project explanation, scenario questions, and teamwork examples.",
         why: "Banks hire officers they can trust with critical systems and team responsibility.",
-        how: "If you don't know a specific question, say honestly what you do know and how you would find out—never guess or bluff."
+        how: "If you don't know a specific question, say honestly what you do know and how you would find out—never guess or bluff.",
+        terms: [
+          { term: "Handling Unknown Questions", def: "Never bluff—state what you know clearly and how you'd verify the rest.", example: "'I haven't used that specific tool in production, but based on similar work with X, I would approach it by...'" }
+        ]
       }]
     ]
   }
